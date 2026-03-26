@@ -1,0 +1,1373 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Sorteo ✦</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f2ee;
+    --surface: #ffffff;
+    --surface2: #f0ece6;
+    --border: #e2ddd6;
+    --text: #1a1714;
+    --text2: #6b6560;
+    --text3: #9b948c;
+    --accent: #e85d3a;
+    --accent2: #f4a261;
+    --gold: #d4a853;
+    --green: #3d8c6e;
+    --shadow: 0 2px 20px rgba(0,0,0,0.06);
+    --shadow-lg: 0 8px 40px rgba(0,0,0,0.12);
+    --radius: 16px;
+    --radius-sm: 10px;
+    --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  [data-dark] {
+    --bg: #0f0e0d;
+    --surface: #1c1a18;
+    --surface2: #252320;
+    --border: #2e2b28;
+    --text: #f0ece6;
+    --text2: #a09890;
+    --text3: #6b6560;
+    --shadow: 0 2px 20px rgba(0,0,0,0.3);
+    --shadow-lg: 0 8px 40px rgba(0,0,0,0.5);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 0;
+    transition: background var(--transition), color var(--transition);
+  }
+
+  .app {
+    width: 100%;
+    max-width: 420px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* HEADER */
+  .header {
+    padding: 20px 24px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    background: var(--bg);
+    z-index: 100;
+    border-bottom: 1px solid transparent;
+    transition: border-color var(--transition), background var(--transition);
+  }
+  .header.scrolled { border-color: var(--border); }
+
+  .logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 22px;
+    color: var(--text);
+    letter-spacing: -0.5px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .logo-dot {
+    width: 8px; height: 8px;
+    background: var(--accent);
+    border-radius: 50%;
+    display: inline-block;
+  }
+
+  .header-actions { display: flex; gap: 8px; }
+
+  .icon-btn {
+    width: 38px; height: 38px;
+    border: none;
+    background: var(--surface2);
+    border-radius: 10px;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--text2);
+    font-size: 16px;
+    transition: all var(--transition);
+  }
+  .icon-btn:hover { background: var(--border); color: var(--text); }
+
+  /* TABS */
+  .tabs {
+    display: flex;
+    padding: 0 24px 0;
+    gap: 4px;
+    background: var(--bg);
+    position: sticky;
+    top: 73px;
+    z-index: 99;
+    padding-bottom: 12px;
+  }
+
+  .tab {
+    flex: 1;
+    padding: 9px 12px;
+    border: none;
+    background: transparent;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text3);
+    cursor: pointer;
+    border-radius: var(--radius-sm);
+    transition: all var(--transition);
+    letter-spacing: 0.2px;
+    position: relative;
+  }
+  .tab.active {
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: var(--shadow);
+  }
+  .tab .badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px; height: 18px;
+    background: var(--accent);
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+    border-radius: 50%;
+    margin-left: 5px;
+    vertical-align: middle;
+  }
+
+  /* CONTENT PANELS */
+  .panels { flex: 1; overflow: hidden; }
+  .panel { display: none; flex-direction: column; }
+  .panel.active { display: flex; }
+  .panel-scroll { overflow-y: auto; padding: 0 24px 120px; flex: 1; }
+
+  /* PARTICIPANT INPUT */
+  .input-section { margin-bottom: 20px; }
+  .input-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text3);
+    margin-bottom: 10px;
+  }
+  .input-row {
+    display: flex;
+    gap: 8px;
+  }
+  .input-field {
+    flex: 1;
+    padding: 12px 16px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    color: var(--text);
+    outline: none;
+    transition: all var(--transition);
+  }
+  .input-field:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(232,93,58,0.1); }
+  .input-field::placeholder { color: var(--text3); }
+
+  .add-btn {
+    width: 46px; height: 46px;
+    border: none;
+    background: var(--accent);
+    color: white;
+    border-radius: var(--radius-sm);
+    font-size: 22px;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    transition: all var(--transition);
+    font-weight: 300;
+  }
+  .add-btn:hover { background: #d44d2a; transform: scale(1.05); }
+  .add-btn:active { transform: scale(0.97); }
+
+  .paste-area {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1.5px dashed var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--surface2);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: var(--text2);
+    resize: none;
+    outline: none;
+    min-height: 80px;
+    margin-top: 10px;
+    transition: all var(--transition);
+  }
+  .paste-area:focus { border-color: var(--accent); background: var(--surface); color: var(--text); }
+
+  .paste-hint {
+    font-size: 12px;
+    color: var(--text3);
+    margin-top: 6px;
+    line-height: 1.5;
+  }
+  .paste-import-btn {
+    margin-top: 8px;
+    padding: 8px 16px;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    color: var(--text2);
+    cursor: pointer;
+    transition: all var(--transition);
+  }
+  .paste-import-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* PARTICIPANT LIST */
+  .list-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+  .list-count {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text3);
+  }
+  .clear-btn {
+    font-size: 12px;
+    color: var(--text3);
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 6px;
+    transition: all var(--transition);
+    font-family: 'DM Sans', sans-serif;
+  }
+  .clear-btn:hover { color: var(--accent); background: rgba(232,93,58,0.08); }
+
+  .participant-list { display: flex; flex-direction: column; gap: 6px; }
+
+  .participant-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 14px;
+    background: var(--surface);
+    border-radius: var(--radius-sm);
+    border: 1.5px solid var(--border);
+    transition: all var(--transition);
+    animation: slideIn 0.25s ease;
+  }
+  .participant-item.winner-past {
+    opacity: 0.5;
+    background: var(--surface2);
+  }
+  .participant-item.winner-current {
+    border-color: var(--gold);
+    background: rgba(212,168,83,0.08);
+  }
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(-8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .participant-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text3);
+    width: 20px;
+    flex-shrink: 0;
+    text-align: right;
+  }
+  .participant-name {
+    flex: 1;
+    font-size: 15px;
+    color: var(--text);
+    font-weight: 400;
+  }
+  .participant-name input {
+    width: 100%;
+    background: none;
+    border: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    color: var(--text);
+    outline: none;
+    padding: 0;
+  }
+  .participant-status {
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+  .delete-item-btn {
+    width: 26px; height: 26px;
+    border: none;
+    background: none;
+    color: var(--text3);
+    cursor: pointer;
+    border-radius: 6px;
+    font-size: 16px;
+    display: flex; align-items: center; justify-content: center;
+    transition: all var(--transition);
+    flex-shrink: 0;
+    opacity: 0;
+  }
+  .participant-item:hover .delete-item-btn { opacity: 1; }
+  .delete-item-btn:hover { background: rgba(232,93,58,0.1); color: var(--accent); }
+
+  .empty-state {
+    text-align: center;
+    padding: 48px 24px;
+    color: var(--text3);
+  }
+  .empty-icon { font-size: 40px; margin-bottom: 12px; opacity: 0.5; }
+  .empty-text { font-size: 15px; line-height: 1.5; }
+
+  /* LISTS PANEL */
+  .saved-list-item {
+    padding: 14px 16px;
+    background: var(--surface);
+    border-radius: var(--radius-sm);
+    border: 1.5px solid var(--border);
+    margin-bottom: 8px;
+    cursor: pointer;
+    transition: all var(--transition);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .saved-list-item:hover { border-color: var(--accent); }
+  .saved-list-info { flex: 1; }
+  .saved-list-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 2px;
+  }
+  .saved-list-meta { font-size: 12px; color: var(--text3); }
+  .saved-list-delete {
+    width: 30px; height: 30px;
+    border: none;
+    background: none;
+    color: var(--text3);
+    cursor: pointer;
+    border-radius: 8px;
+    font-size: 16px;
+    display: flex; align-items: center; justify-content: center;
+    transition: all var(--transition);
+  }
+  .saved-list-delete:hover { background: rgba(232,93,58,0.1); color: var(--accent); }
+
+  .save-current-btn {
+    width: 100%;
+    padding: 13px;
+    border: 1.5px dashed var(--border);
+    border-radius: var(--radius-sm);
+    background: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: var(--text2);
+    cursor: pointer;
+    margin-bottom: 20px;
+    transition: all var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .save-current-btn:hover { border-color: var(--accent); color: var(--accent); background: rgba(232,93,58,0.04); }
+
+  /* HISTORY PANEL */
+  .history-item {
+    padding: 14px 16px;
+    background: var(--surface);
+    border-radius: var(--radius-sm);
+    border: 1.5px solid var(--border);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    animation: slideIn 0.3s ease;
+  }
+  .history-medal {
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .history-medal.gold { background: rgba(212,168,83,0.15); }
+  .history-medal.silver { background: rgba(160,152,144,0.15); }
+  .history-medal.other { background: var(--surface2); }
+  .history-info { flex: 1; }
+  .history-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .history-meta { font-size: 12px; color: var(--text3); }
+  .history-round {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text3);
+  }
+
+  /* BOTTOM SECTION - SORTEO */
+  .bottom-section {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 420px;
+    padding: 16px 24px 32px;
+    background: linear-gradient(to top, var(--bg) 80%, transparent);
+    z-index: 200;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .sorteo-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--text3);
+    padding: 0 2px;
+  }
+
+  .main-btn {
+    width: 100%;
+    padding: 17px;
+    border: none;
+    border-radius: var(--radius);
+    font-family: 'Syne', sans-serif;
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    position: relative;
+    overflow: hidden;
+  }
+  .main-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, transparent 60%);
+  }
+  .main-btn.primary {
+    background: linear-gradient(135deg, var(--accent) 0%, #c94b2d 100%);
+    color: white;
+    box-shadow: 0 4px 20px rgba(232,93,58,0.4);
+  }
+  .main-btn.primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(232,93,58,0.5); }
+  .main-btn.primary:active { transform: translateY(0); }
+  .main-btn.primary:disabled {
+    background: var(--surface2);
+    color: var(--text3);
+    box-shadow: none;
+    cursor: not-allowed;
+    transform: none;
+  }
+  .main-btn.secondary {
+    background: var(--surface);
+    color: var(--text2);
+    border: 1.5px solid var(--border);
+    box-shadow: none;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 13px;
+  }
+  .main-btn.secondary:hover { border-color: var(--text2); color: var(--text); }
+
+  /* MODAL - WINNER */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15,14,13,0.7);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+  }
+  .modal-overlay.show { opacity: 1; pointer-events: all; }
+
+  .modal {
+    background: var(--surface);
+    border-radius: 24px;
+    padding: 40px 32px 32px;
+    width: 100%;
+    max-width: 360px;
+    text-align: center;
+    transform: scale(0.85) translateY(20px);
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    position: relative;
+    overflow: hidden;
+  }
+  .modal-overlay.show .modal {
+    transform: scale(1) translateY(0);
+  }
+
+  .modal-bg-decoration {
+    position: absolute;
+    top: -60px; left: -60px;
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, rgba(212,168,83,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .modal-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+
+  .winner-crown {
+    font-size: 48px;
+    margin-bottom: 12px;
+    display: block;
+    animation: bounce 0.6s ease 0.3s both;
+  }
+  @keyframes bounce {
+    0% { transform: scale(0) rotate(-20deg); opacity: 0; }
+    60% { transform: scale(1.2) rotate(5deg); }
+    100% { transform: scale(1) rotate(0); opacity: 1; }
+  }
+
+  .winner-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--text);
+    letter-spacing: -1px;
+    line-height: 1.1;
+    margin-bottom: 8px;
+    word-break: break-word;
+  }
+
+  .winner-round {
+    font-size: 13px;
+    color: var(--text3);
+    margin-bottom: 28px;
+  }
+
+  .confetti-container {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .confetti-piece {
+    position: absolute;
+    width: 8px; height: 8px;
+    border-radius: 2px;
+    animation: confettiFall 2s ease forwards;
+  }
+  @keyframes confettiFall {
+    0% { opacity: 1; transform: translateY(-20px) rotate(0deg); }
+    100% { opacity: 0; transform: translateY(300px) rotate(720deg); }
+  }
+
+  .modal-actions { display: flex; flex-direction: column; gap: 8px; }
+
+  .share-btn {
+    padding: 12px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: var(--text2);
+    cursor: pointer;
+    transition: all var(--transition);
+  }
+  .share-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* ROLLING ANIMATION */
+  .rolling-overlay {
+    position: fixed;
+    inset: 0;
+    background: var(--bg);
+    z-index: 900;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+  }
+  .rolling-overlay.show { opacity: 1; pointer-events: all; }
+
+  .rolling-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--text3);
+    margin-bottom: 32px;
+    animation: pulse 1s ease infinite;
+  }
+  @keyframes pulse { 0%,100% { opacity: 0.5; } 50% { opacity: 1; } }
+
+  .rolling-name-display {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(28px, 8vw, 44px);
+    font-weight: 800;
+    color: var(--text);
+    letter-spacing: -1px;
+    text-align: center;
+    padding: 0 24px;
+    min-height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: none;
+  }
+  .rolling-name-display.flash {
+    animation: nameFlash 0.08s ease;
+  }
+  @keyframes nameFlash {
+    0% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.3; transform: scale(0.95); }
+    100% { opacity: 1; transform: scale(1); }
+  }
+
+  .rolling-dots {
+    display: flex;
+    gap: 8px;
+    margin-top: 40px;
+  }
+  .rolling-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--border);
+    animation: dotPulse 1s ease infinite;
+  }
+  .rolling-dot:nth-child(2) { animation-delay: 0.2s; }
+  .rolling-dot:nth-child(3) { animation-delay: 0.4s; }
+  @keyframes dotPulse {
+    0%,100% { background: var(--border); transform: scale(1); }
+    50% { background: var(--accent); transform: scale(1.4); }
+  }
+
+  /* MODAL - SAVE LIST */
+  .input-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15,14,13,0.7);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    z-index: 1000;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+  }
+  .input-modal-overlay.show { opacity: 1; pointer-events: all; }
+
+  .input-modal {
+    background: var(--surface);
+    border-radius: 24px 24px 0 0;
+    padding: 28px 24px 40px;
+    width: 100%;
+    max-width: 420px;
+    transform: translateY(100%);
+    transition: transform 0.35s cubic-bezier(0.34, 1.2, 0.64, 1);
+  }
+  .input-modal-overlay.show .input-modal { transform: translateY(0); }
+
+  .input-modal-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 18px;
+    font-weight: 800;
+    margin-bottom: 16px;
+  }
+
+  /* TOAST */
+  .toast {
+    position: fixed;
+    bottom: 110px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--text);
+    color: var(--bg);
+    padding: 10px 18px;
+    border-radius: 100px;
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+    z-index: 2000;
+    opacity: 0;
+    transition: all 0.3s ease;
+    pointer-events: none;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+  /* Reset link */
+  .section-divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 20px 0;
+  }
+
+  .options-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .option-chip {
+    padding: 7px 12px;
+    border: 1.5px solid var(--border);
+    border-radius: 100px;
+    background: var(--surface);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    color: var(--text2);
+    cursor: pointer;
+    transition: all var(--transition);
+    white-space: nowrap;
+  }
+  .option-chip:hover { border-color: var(--accent); color: var(--accent); }
+  .option-chip.active { border-color: var(--accent); background: rgba(232,93,58,0.08); color: var(--accent); }
+
+  .winner-streak {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 16px;
+  }
+  .streak-chip {
+    padding: 4px 10px;
+    background: var(--surface2);
+    border-radius: 100px;
+    font-size: 11px;
+    color: var(--text3);
+    line-height: 1.4;
+  }
+  .streak-chip.current { background: rgba(212,168,83,0.15); color: var(--gold); }
+</style>
+</head>
+<body>
+<div class="app" id="app">
+
+  <!-- HEADER -->
+  <header class="header" id="header">
+    <div class="logo">
+      <span class="logo-dot"></span>
+      Sorteo
+    </div>
+    <div class="header-actions">
+      <button class="icon-btn" id="darkModeBtn" title="Modo oscuro">🌙</button>
+    </div>
+  </header>
+
+  <!-- TABS -->
+  <div class="tabs">
+    <button class="tab active" data-tab="participantes">Participantes <span class="badge" id="countBadge">0</span></button>
+    <button class="tab" data-tab="listas">Listas</button>
+    <button class="tab" data-tab="historial">Historial</button>
+  </div>
+
+  <!-- PANELS -->
+  <div class="panels">
+
+    <!-- PARTICIPANTES -->
+    <div class="panel active" data-panel="participantes">
+      <div class="panel-scroll">
+        <!-- Input -->
+        <div class="input-section">
+          <div class="input-label">Añadir participante</div>
+          <div class="input-row">
+            <input class="input-field" id="nameInput" type="text" placeholder="Nombre..." maxlength="50" autocomplete="off">
+            <button class="add-btn" id="addBtn">+</button>
+          </div>
+
+          <div style="margin-top: 12px;">
+            <div class="options-row">
+              <button class="option-chip active" id="modeManual">✏️ Manual</button>
+              <button class="option-chip" id="modePaste">📋 Pegar lista</button>
+            </div>
+            <div id="pasteSection" style="display:none;">
+              <textarea class="paste-area" id="pasteInput" placeholder="Pega aquí los nombres separados por comas, puntos y coma o saltos de línea..."></textarea>
+              <p class="paste-hint">Separa los nombres con comas, punto y coma o una línea nueva.</p>
+              <button class="paste-import-btn" id="pasteImportBtn">✓ Importar nombres</button>
+            </div>
+          </div>
+        </div>
+
+        <hr class="section-divider">
+
+        <!-- Lista -->
+        <div class="list-header">
+          <div class="list-count" id="listCount">0 participantes</div>
+          <button class="clear-btn" id="clearAllBtn">Limpiar todo</button>
+        </div>
+
+        <div class="participant-list" id="participantList">
+          <div class="empty-state" id="emptyState">
+            <div class="empty-icon">🎲</div>
+            <div class="empty-text">Añade participantes para<br>comenzar el sorteo</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LISTAS -->
+    <div class="panel" data-panel="listas">
+      <div class="panel-scroll">
+        <button class="save-current-btn" id="saveCurrentBtn">+ Guardar lista actual</button>
+        <div class="input-label" style="margin-bottom:12px;">Listas guardadas</div>
+        <div id="savedListsContainer">
+          <div class="empty-state" id="emptyLists">
+            <div class="empty-icon">📂</div>
+            <div class="empty-text">No hay listas guardadas</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- HISTORIAL -->
+    <div class="panel" data-panel="historial">
+      <div class="panel-scroll">
+        <div class="list-header">
+          <div class="list-count" id="historyCount">0 sorteos realizados</div>
+          <button class="clear-btn" id="clearHistoryBtn">Limpiar</button>
+        </div>
+        <div id="historyList">
+          <div class="empty-state" id="emptyHistory">
+            <div class="empty-icon">🏆</div>
+            <div class="empty-text">Los ganadores aparecerán<br>aquí tras el sorteo</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- BOTTOM ACTIONS -->
+  <div class="bottom-section" id="bottomSection">
+    <div class="sorteo-meta">
+      <span id="remainingInfo">–</span>
+      <span id="roundInfo">–</span>
+    </div>
+    <button class="main-btn primary" id="sorteoBtn" disabled>🎲 Realizar sorteo</button>
+    <button class="main-btn secondary" id="resetBtn" style="display:none;">↩ Reiniciar sorteo</button>
+  </div>
+
+</div>
+
+<!-- ROLLING OVERLAY -->
+<div class="rolling-overlay" id="rollingOverlay">
+  <div class="rolling-label">Seleccionando...</div>
+  <div class="rolling-name-display" id="rollingName">—</div>
+  <div class="rolling-dots">
+    <div class="rolling-dot"></div>
+    <div class="rolling-dot"></div>
+    <div class="rolling-dot"></div>
+  </div>
+</div>
+
+<!-- WINNER MODAL -->
+<div class="modal-overlay" id="winnerModal">
+  <div class="modal">
+    <div class="modal-bg-decoration"></div>
+    <div class="confetti-container" id="confettiContainer"></div>
+    <div class="modal-label">✦ Ganador ✦</div>
+    <span class="winner-crown">👑</span>
+    <div class="winner-name" id="winnerNameDisplay">—</div>
+    <div class="winner-streak" id="winnerStreak"></div>
+    <div class="winner-round" id="winnerRoundDisplay"></div>
+    <div class="modal-actions">
+      <button class="main-btn primary" id="closeWinnerBtn">Continuar</button>
+      <button class="share-btn" id="shareBtn">Compartir resultado</button>
+    </div>
+  </div>
+</div>
+
+<!-- SAVE LIST MODAL -->
+<div class="input-modal-overlay" id="saveListModal">
+  <div class="input-modal">
+    <div class="input-modal-title">Guardar lista</div>
+    <div class="input-row" style="margin-bottom:12px;">
+      <input class="input-field" id="listNameInput" type="text" placeholder="Nombre de la lista..." maxlength="40">
+    </div>
+    <div style="display:flex;gap:8px;">
+      <button class="main-btn secondary" id="cancelSaveBtn" style="flex:1;padding:13px;">Cancelar</button>
+      <button class="main-btn primary" id="confirmSaveBtn" style="flex:1;padding:13px;font-size:15px;">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+  // ─── STATE ───────────────────────────────────────────────────────
+  let participants = [];
+  let winners = [];      // won this session
+  let history = [];      // all history [{name, round, date}]
+  let savedLists = JSON.parse(localStorage.getItem('sorteo_lists') || '[]');
+  let historyData = JSON.parse(localStorage.getItem('sorteo_history') || '[]');
+  let isDark = localStorage.getItem('sorteo_dark') === '1';
+  let currentRound = 1;
+
+  // ─── INIT ────────────────────────────────────────────────────────
+  if (isDark) document.documentElement.setAttribute('data-dark', '');
+  document.getElementById('darkModeBtn').textContent = isDark ? '☀️' : '🌙';
+  renderHistory();
+  renderSavedLists();
+
+  // ─── TABS ────────────────────────────────────────────────────────
+  document.querySelectorAll('.tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      tab.classList.add('active');
+      document.querySelector(`[data-panel="${tab.dataset.tab}"]`).classList.add('active');
+      // Show/hide bottom section
+      const isMain = tab.dataset.tab === 'participantes';
+      document.getElementById('bottomSection').style.display = isMain ? 'flex' : 'none';
+    });
+  });
+
+  // ─── DARK MODE ───────────────────────────────────────────────────
+  document.getElementById('darkModeBtn').addEventListener('click', () => {
+    isDark = !isDark;
+    if (isDark) document.documentElement.setAttribute('data-dark', '');
+    else document.documentElement.removeAttribute('data-dark');
+    document.getElementById('darkModeBtn').textContent = isDark ? '☀️' : '🌙';
+    localStorage.setItem('sorteo_dark', isDark ? '1' : '0');
+  });
+
+  // ─── INPUT ───────────────────────────────────────────────────────
+  document.getElementById('nameInput').addEventListener('keydown', e => {
+    if (e.key === 'Enter') addParticipant();
+  });
+  document.getElementById('addBtn').addEventListener('click', addParticipant);
+
+  document.getElementById('modeManual').addEventListener('click', () => {
+    document.getElementById('modeManual').classList.add('active');
+    document.getElementById('modePaste').classList.remove('active');
+    document.getElementById('pasteSection').style.display = 'none';
+    document.getElementById('nameInput').closest('.input-row').style.display = 'flex';
+  });
+  document.getElementById('modePaste').addEventListener('click', () => {
+    document.getElementById('modePaste').classList.add('active');
+    document.getElementById('modeManual').classList.remove('active');
+    document.getElementById('pasteSection').style.display = 'block';
+    document.getElementById('nameInput').closest('.input-row').style.display = 'none';
+  });
+
+  document.getElementById('pasteImportBtn').addEventListener('click', () => {
+    const text = document.getElementById('pasteInput').value.trim();
+    if (!text) return;
+    const names = text.split(/[\n,;]+/).map(n => n.trim()).filter(n => n.length > 0);
+    names.forEach(n => addParticipantByName(n));
+    document.getElementById('pasteInput').value = '';
+    showToast(`✓ ${names.length} participantes importados`);
+  });
+
+  function addParticipant() {
+    const input = document.getElementById('nameInput');
+    const name = input.value.trim();
+    if (!name) return;
+    addParticipantByName(name);
+    input.value = '';
+    input.focus();
+  }
+
+  function addParticipantByName(name) {
+    if (!name) return;
+    participants.push({ id: Date.now() + Math.random(), name, won: false });
+    renderParticipants();
+    updateUI();
+  }
+
+  // ─── RENDER PARTICIPANTS ──────────────────────────────────────────
+  function renderParticipants() {
+    const list = document.getElementById('participantList');
+    const empty = document.getElementById('emptyState');
+    const count = participants.length;
+
+    document.getElementById('countBadge').textContent = count;
+    document.getElementById('listCount').textContent = `${count} participante${count !== 1 ? 's' : ''}`;
+
+    if (count === 0) {
+      list.innerHTML = '';
+      list.appendChild(empty);
+      return;
+    }
+
+    list.innerHTML = '';
+    participants.forEach((p, i) => {
+      const el = document.createElement('div');
+      el.className = 'participant-item' + (p.won ? ' winner-past' : '') + (winners.length && winners[winners.length-1]?.id === p.id ? ' winner-current' : '');
+      el.innerHTML = `
+        <span class="participant-num">${i+1}</span>
+        <div class="participant-name">
+          <input type="text" value="${escHtml(p.name)}" data-id="${p.id}" onblur="editName(this)" onkeydown="if(event.key==='Enter')this.blur()">
+        </div>
+        <span class="participant-status">${p.won ? '✓' : ''}</span>
+        <button class="delete-item-btn" onclick="removeParticipant('${p.id}')">×</button>
+      `;
+      list.appendChild(el);
+    });
+  }
+
+  function escHtml(str) {
+    return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  function editName(input) {
+    const id = input.dataset.id;
+    const p = participants.find(p => p.id == id);
+    if (p && input.value.trim()) p.name = input.value.trim();
+    else if (p) input.value = p.name;
+  }
+
+  function removeParticipant(id) {
+    participants = participants.filter(p => p.id != id);
+    renderParticipants();
+    updateUI();
+  }
+
+  document.getElementById('clearAllBtn').addEventListener('click', () => {
+    if (participants.length === 0) return;
+    participants = [];
+    winners = [];
+    currentRound = 1;
+    renderParticipants();
+    updateUI();
+  });
+
+  // ─── UPDATE UI STATE ──────────────────────────────────────────────
+  function updateUI() {
+    const total = participants.length;
+    const available = participants.filter(p => !p.won).length;
+    const hasWinners = winners.length > 0;
+
+    const sorteoBtn = document.getElementById('sorteoBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const remainingInfo = document.getElementById('remainingInfo');
+    const roundInfo = document.getElementById('roundInfo');
+
+    sorteoBtn.disabled = available === 0;
+    resetBtn.style.display = hasWinners && available === 0 ? 'flex' : (hasWinners ? 'flex' : 'none');
+
+    if (total === 0) {
+      remainingInfo.textContent = 'Sin participantes';
+      roundInfo.textContent = '';
+    } else {
+      remainingInfo.textContent = `${available} disponible${available !== 1 ? 's' : ''} de ${total}`;
+      roundInfo.textContent = hasWinners ? `Ronda ${currentRound}` : '';
+    }
+
+    if (available === 0 && total > 0) {
+      sorteoBtn.textContent = '✓ Todos han ganado';
+    } else {
+      sorteoBtn.innerHTML = '🎲 Realizar sorteo';
+    }
+  }
+
+  document.getElementById('resetBtn').addEventListener('click', () => {
+    participants.forEach(p => p.won = false);
+    winners = [];
+    currentRound = 1;
+    renderParticipants();
+    updateUI();
+    showToast('↩ Sorteo reiniciado');
+  });
+
+  // ─── SORTEO ───────────────────────────────────────────────────────
+  document.getElementById('sorteoBtn').addEventListener('click', doSorteo);
+
+  function doSorteo() {
+    const available = participants.filter(p => !p.won);
+    if (available.length === 0) return;
+
+    const rollingOverlay = document.getElementById('rollingOverlay');
+    const rollingName = document.getElementById('rollingName');
+
+    rollingOverlay.classList.add('show');
+
+    // Pick winner
+    const winner = available[Math.floor(Math.random() * available.length)];
+
+    // Animate
+    let iterations = 0;
+    const totalIterations = 20 + Math.floor(Math.random() * 10);
+    const allNames = available.map(p => p.name);
+
+    const interval = setInterval(() => {
+      const shown = allNames[Math.floor(Math.random() * allNames.length)];
+      rollingName.textContent = shown;
+      rollingName.classList.remove('flash');
+      void rollingName.offsetWidth;
+      rollingName.classList.add('flash');
+      iterations++;
+
+      if (iterations >= totalIterations) {
+        clearInterval(interval);
+        setTimeout(() => {
+          rollingOverlay.classList.remove('show');
+          revealWinner(winner);
+        }, 300);
+      }
+    }, 80 + iterations * 3);
+  }
+
+  function revealWinner(winner) {
+    // Mark won
+    winner.won = true;
+    winners.push(winner);
+    currentRound = winners.length + 1;
+
+    // Add to history
+    const hEntry = { name: winner.name, round: winners.length, date: new Date().toLocaleString('es-ES', {day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}) };
+    historyData.unshift(hEntry);
+    localStorage.setItem('sorteo_history', JSON.stringify(historyData));
+
+    // Update participants display
+    renderParticipants();
+    updateUI();
+    renderHistory();
+
+    // Show modal
+    document.getElementById('winnerNameDisplay').textContent = winner.name;
+    document.getElementById('winnerRoundDisplay').textContent = `Ronda ${winners.length} · ${hEntry.date}`;
+
+    // Winner streak
+    const streakEl = document.getElementById('winnerStreak');
+    if (winners.length > 1) {
+      streakEl.innerHTML = winners.slice(0,-1).map((w,i) =>
+        `<span class="streak-chip">${i+1}. ${w.name}</span>`
+      ).join('') + `<span class="streak-chip current">→ ${winner.name}</span>`;
+    } else {
+      streakEl.innerHTML = '';
+    }
+
+    // Confetti
+    spawnConfetti();
+
+    document.getElementById('winnerModal').classList.add('show');
+  }
+
+  function spawnConfetti() {
+    const container = document.getElementById('confettiContainer');
+    container.innerHTML = '';
+    const colors = ['#e85d3a','#f4a261','#d4a853','#3d8c6e','#6b8cde','#c97bbf'];
+    for (let i = 0; i < 24; i++) {
+      const piece = document.createElement('div');
+      piece.className = 'confetti-piece';
+      piece.style.cssText = `
+        left: ${Math.random() * 100}%;
+        top: ${-Math.random() * 20}px;
+        background: ${colors[Math.floor(Math.random() * colors.length)]};
+        animation-delay: ${Math.random() * 0.5}s;
+        animation-duration: ${1.5 + Math.random() * 1}s;
+        transform: rotate(${Math.random() * 360}deg);
+        border-radius: ${Math.random() > 0.5 ? '50%' : '2px'};
+      `;
+      container.appendChild(piece);
+    }
+  }
+
+  document.getElementById('closeWinnerBtn').addEventListener('click', () => {
+    document.getElementById('winnerModal').classList.remove('show');
+  });
+
+  document.getElementById('shareBtn').addEventListener('click', () => {
+    const winner = winners[winners.length - 1];
+    const text = `🏆 ¡${winner.name} ha ganado el sorteo! (Ronda ${winners.length})`;
+    if (navigator.share) {
+      navigator.share({ title: 'Sorteo', text }).catch(() => {});
+    } else {
+      navigator.clipboard.writeText(text).then(() => showToast('✓ Copiado al portapapeles'));
+    }
+  });
+
+  // ─── HISTORY ──────────────────────────────────────────────────────
+  function renderHistory() {
+    const list = document.getElementById('historyList');
+    const empty = document.getElementById('emptyHistory');
+    document.getElementById('historyCount').textContent = `${historyData.length} sorteo${historyData.length !== 1 ? 's' : ''} realizados`;
+
+    if (historyData.length === 0) {
+      list.innerHTML = '';
+      list.appendChild(empty);
+      return;
+    }
+
+    const medals = ['🥇','🥈','🥉'];
+    list.innerHTML = historyData.map((h, i) => `
+      <div class="history-item">
+        <div class="history-medal ${i===0?'gold':i===1?'silver':'other'}">${medals[i] || '🎯'}</div>
+        <div class="history-info">
+          <div class="history-name">${escHtml(h.name)}</div>
+          <div class="history-meta">${h.date}</div>
+        </div>
+        <div class="history-round">R${h.round}</div>
+      </div>
+    `).join('');
+  }
+
+  document.getElementById('clearHistoryBtn').addEventListener('click', () => {
+    historyData = [];
+    localStorage.setItem('sorteo_history', '[]');
+    renderHistory();
+    showToast('Historial limpiado');
+  });
+
+  // ─── SAVED LISTS ──────────────────────────────────────────────────
+  document.getElementById('saveCurrentBtn').addEventListener('click', () => {
+    if (participants.length === 0) { showToast('⚠ No hay participantes que guardar'); return; }
+    document.getElementById('listNameInput').value = '';
+    document.getElementById('saveListModal').classList.add('show');
+    setTimeout(() => document.getElementById('listNameInput').focus(), 350);
+  });
+
+  document.getElementById('cancelSaveBtn').addEventListener('click', () => {
+    document.getElementById('saveListModal').classList.remove('show');
+  });
+
+  document.getElementById('listNameInput').addEventListener('keydown', e => {
+    if (e.key === 'Enter') confirmSave();
+  });
+
+  document.getElementById('confirmSaveBtn').addEventListener('click', confirmSave);
+
+  function confirmSave() {
+    const name = document.getElementById('listNameInput').value.trim();
+    if (!name) return;
+    const list = {
+      id: Date.now(),
+      name,
+      participants: participants.map(p => p.name),
+      date: new Date().toLocaleDateString('es-ES')
+    };
+    savedLists.unshift(list);
+    localStorage.setItem('sorteo_lists', JSON.stringify(savedLists));
+    document.getElementById('saveListModal').classList.remove('show');
+    renderSavedLists();
+    showToast(`✓ Lista "${name}" guardada`);
+  }
+
+  function renderSavedLists() {
+    const container = document.getElementById('savedListsContainer');
+    const empty = document.getElementById('emptyLists');
+    if (savedLists.length === 0) {
+      container.innerHTML = '';
+      container.appendChild(empty);
+      return;
+    }
+    container.innerHTML = savedLists.map(l => `
+      <div class="saved-list-item" onclick="loadList('${l.id}')">
+        <div class="saved-list-info">
+          <div class="saved-list-name">${escHtml(l.name)}</div>
+          <div class="saved-list-meta">${l.participants.length} participantes · ${l.date}</div>
+        </div>
+        <button class="saved-list-delete" onclick="deleteList(event,'${l.id}')">×</button>
+      </div>
+    `).join('');
+  }
+
+  function loadList(id) {
+    const list = savedLists.find(l => l.id == id);
+    if (!list) return;
+    participants = list.participants.map(name => ({ id: Date.now() + Math.random(), name, won: false }));
+    winners = [];
+    currentRound = 1;
+    renderParticipants();
+    updateUI();
+    // Switch to participantes tab
+    document.querySelectorAll('.tab')[0].click();
+    showToast(`✓ Lista "${list.name}" cargada`);
+  }
+
+  function deleteList(e, id) {
+    e.stopPropagation();
+    savedLists = savedLists.filter(l => l.id != id);
+    localStorage.setItem('sorteo_lists', JSON.stringify(savedLists));
+    renderSavedLists();
+  }
+
+  // ─── TOAST ────────────────────────────────────────────────────────
+  let toastTimer;
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('show'), 2500);
+  }
+
+  // ─── SCROLL HEADER ────────────────────────────────────────────────
+  document.querySelector('.panel-scroll')?.addEventListener('scroll', e => {
+    document.getElementById('header').classList.toggle('scrolled', e.target.scrollTop > 4);
+  });
+
+  // ─── INIT UI ──────────────────────────────────────────────────────
+  updateUI();
+</script>
+</body>
+</html>
